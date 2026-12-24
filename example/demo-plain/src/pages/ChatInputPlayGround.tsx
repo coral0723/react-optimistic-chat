@@ -15,6 +15,7 @@ export default function ChatInputPlayGround() {
       <div className="chatinput-section">
         <span className="chatinput-title">{"<Default>"}</span>
         <ChatInput
+          isSending={false}
           onSend={(t: string) => {
             setText(t);
           }}
@@ -24,6 +25,7 @@ export default function ChatInputPlayGround() {
       <div className="chatinput-section">
         <span className="chatinput-title">{"<submitOnEnter>"}</span>
         <ChatInput
+          isSending={false}
           onSend={(t: string) => {
             setText(t);
           }}
@@ -34,6 +36,7 @@ export default function ChatInputPlayGround() {
       <div className="chatinput-section">
         <span className="chatinput-title">{"<disableVoice>"}</span>
         <ChatInput
+          isSending={false}
           onSend={(t: string) => {
             setText(t);
           }}
@@ -44,6 +47,7 @@ export default function ChatInputPlayGround() {
       <div className="chatinput-section">
         <span className="chatinput-title">{"<placeholder>"}</span>
         <ChatInput
+          isSending={false}
           onSend={(t: string) => {
             setText(t);
           }}
@@ -54,6 +58,7 @@ export default function ChatInputPlayGround() {
       <div className="chatinput-section">
         <span className="chatinput-title">{"<maxHeight=50>"}</span>
         <ChatInput
+          isSending={false}
           onSend={(t: string) => {
             setText(t);
           }}
@@ -66,6 +71,7 @@ export default function ChatInputPlayGround() {
         <ChatInput
           value={value}
           onChange={(e) => setValue(e)}
+          isSending={false}
           onSend={(t: string) => {
             setText(t);
             setValue("");
@@ -76,6 +82,7 @@ export default function ChatInputPlayGround() {
       <div className="chatinput-section">
         <span className="chatinput-title">{"<async/await>"}</span>
         <ChatInput
+          isSending={false}
           onSend={async (t: string) => {
             await new Promise((r) => setTimeout(r, 2000));
             setText(t);

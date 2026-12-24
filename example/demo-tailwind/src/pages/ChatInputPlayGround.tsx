@@ -15,6 +15,7 @@ export default function ChatInputPlayGround() {
           {"<Default>"}
         </span>
         <ChatInput
+          isSending={false}
           onSend={(t: string) => {
             setText(t);
           }}
@@ -25,6 +26,7 @@ export default function ChatInputPlayGround() {
           {"<submitOnEnter>"}
         </span>
         <ChatInput
+          isSending={false}
           onSend={(t: string) => {
             setText(t);
           }}
@@ -36,6 +38,7 @@ export default function ChatInputPlayGround() {
           {"<disableVoice>"}
         </span>
         <ChatInput
+          isSending={false}
           onSend={(t: string) => {
             setText(t);
           }}
@@ -47,6 +50,7 @@ export default function ChatInputPlayGround() {
           {"<placeholder>"}
         </span>
         <ChatInput
+          isSending={false}
           onSend={(t: string) => {
             setText(t);
           }}
@@ -58,6 +62,7 @@ export default function ChatInputPlayGround() {
           {"<maxHeight=50>"}
         </span>
         <ChatInput
+          isSending={false}
           onSend={(t: string) => {
             setText(t);
           }}
@@ -71,6 +76,7 @@ export default function ChatInputPlayGround() {
         <ChatInput
           value={value}
           onChange={(e) => setValue(e)}
+          isSending={false}
           onSend={(t: string) => {
             setText(t);
             setValue("");
@@ -82,6 +88,7 @@ export default function ChatInputPlayGround() {
           {"<async/await>"}
         </span>
         <ChatInput
+          isSending={false}
           onSend={async (t: string) => {
             await new Promise(r => setTimeout(r, 2000));
             setText(t);
