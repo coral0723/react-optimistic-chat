@@ -18,7 +18,7 @@
   ],
   "keywords": [],
   "author": "",
-  "license": "MTI",
+  "license": "MIT",
   "description": "Optimistic AI Chat state manager for React and TanStack Query",
   "devDependencies": {
     "@tanstack/react-query": "^5.108.9",
