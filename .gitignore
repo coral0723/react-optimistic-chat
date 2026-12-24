@@ -16,3 +16,6 @@ example/demo/dist/
 # Editor folders
 .vscode/
 .idea/
+
+# oh-my-claudecode state
+.omc/
