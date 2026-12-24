@@ -17,7 +17,7 @@ export default function ChatListPlayGround() {
         <ChatList
           messages={dummyBackendData}
           messageMapper={(msg) => ({
-            id: Number(msg.chatId),
+            id: msg.chatId,
             role: msg.sender === "bot" ? "AI" : "USER",
             content: msg.body,
           })}
@@ -28,7 +28,7 @@ export default function ChatListPlayGround() {
         <ChatList
           messages={dummyBackendData}
           messageMapper={(msg) => ({
-            id: Number(msg.chatId),
+            id: msg.chatId,
             role: msg.sender === "bot" ? "AI" : "USER",
             content: msg.body,
           })}

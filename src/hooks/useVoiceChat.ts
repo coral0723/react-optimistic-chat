@@ -45,7 +45,7 @@ type Options<
 
 export default function useVoiceChat<
   Raw extends Record<string, unknown>,
-  Map extends KeyMap<Raw>
+  Map extends KeyMap<Raw> = KeyMap<Raw>
 >({ 
   queryKey, 
   queryFn, 

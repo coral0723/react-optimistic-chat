@@ -50,7 +50,7 @@ export default function UseChatPG() {
     hasNextPage,
     isFetchingNextPage  
   } =
-    useChat<Raw>({
+    useChat({
       queryKey: ["chat", roomId],
       queryFn: (pageParam) => getChat(roomId, pageParam as number),
       initialPageParam: 0,
@@ -64,11 +64,8 @@ export default function UseChatPG() {
         if (forceError) throw new Error("강제 에러 발생 테스트");
         return sendAI(content);
       },
-      map: (raw) => ({
-        id: raw.chatId,
-        role: raw.sender === "ai" ? "AI" : "USER",
-        content: raw.body,
-      }),
+      keyMap: { id: "chatId", role: "sender", content: "body" },
+      roleResolver: (sender) => (sender === "ai" ? "AI" : "USER"),
       onError: () => {
         setErrorMessage("전송 중 오류가 발생했습니다.");
       },
@@ -76,7 +73,7 @@ export default function UseChatPG() {
       gcTime: 60 * 10000,
     });
 
-  const lastMessageEnd = messages[messages.length - 1]?.custom.end ? true : false;
+  const lastMessageEnd = messages[messages.length - 1]?.custom?.end ? true : false;
 
   return (
     <div className="usechat-container">
@@ -115,7 +112,8 @@ export default function UseChatPG() {
       <ChatList
         messages={messages}
         messageMapper={(msg) => ({
-          content: msg.custom.end === true ? "true입니당" : msg.content,
+          ...msg,
+          content: msg.custom?.end === true ? "true입니당" : msg.content,
         })}
         loadingRenderer={<SendingDots/>}
       />

@@ -55,7 +55,7 @@ export default function UseVoiceChatPG() {
     fetchNextPage,
     hasNextPage,
     isFetchingNextPage
-  } = useVoiceChat<Raw>({
+  } = useVoiceChat({
     voice,
     queryKey: ["chat", roomId],
     queryFn: (pageParam) => getChat(roomId, pageParam as number),
@@ -71,14 +71,11 @@ export default function UseVoiceChatPG() {
         throw new Error("강제 에러 발생 테스트");
       return sendAI(content);
     },
-    map: (raw) => ({
-      id: raw.chatId,
-      role: raw.sender === "ai" ? "AI" : "USER",
-      content: raw.body,
-    }),
+    keyMap: { id: "chatId", role: "sender", content: "body" },
+    roleResolver: (sender) => (sender === "ai" ? "AI" : "USER"),
   });
 
-  const lastMessageEnd = messages[messages.length - 1]?.custom.end ? true : false;
+  const lastMessageEnd = messages[messages.length - 1]?.custom?.end ? true : false;
 
   return (
     <div className="voice-chat-page">
@@ -117,7 +114,8 @@ export default function UseVoiceChatPG() {
       <ChatList
         messages={messages}
         messageMapper={(msg) => ({
-          content: msg.custom.end === true ? "true입니당" : msg.content,
+          ...msg,
+          content: msg.custom?.end === true ? "true입니당" : msg.content,
         })}
         loadingRenderer={<SendingDots />}
       />

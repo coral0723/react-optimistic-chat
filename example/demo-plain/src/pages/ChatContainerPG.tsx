@@ -49,7 +49,7 @@ export default function ChatContainerPG() {
     fetchNextPage,
     hasNextPage,
     isFetchingNextPage
-  } = useChat<Raw>({
+  } = useChat({
     queryKey: ["chat", roomId],
     queryFn: (pageParam) => getChat(roomId, pageParam as number),
     initialPageParam: 0,
@@ -62,11 +62,8 @@ export default function ChatContainerPG() {
     mutationFn: async (content) => {
       return sendAI(content, forceError);
     },
-    map: (raw) => ({
-      id: raw.chatId,
-      role: raw.sender === "ai" ? "AI" : "USER",
-      content: raw.body,
-    }),
+    keyMap: { id: "chatId", role: "sender", content: "body" },
+    roleResolver: (sender) => (sender === "ai" ? "AI" : "USER"),
     onError: () => {
       setErrorMessage("전송 중 오류가 발생했습니다.");
     },
